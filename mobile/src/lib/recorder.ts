@@ -223,6 +223,20 @@ export function useVoiceRecorder(options: Options = {}) {
 		[stopRecorder, update]
 	);
 
+	// awaited in a try rather than .then().catch(): expo-audio types this as a promise, but on iOS it
+	// answers (and throws, without an input) synchronously, which would crash the app from the timer
+	const checkInput = useCallback(async () => {
+		const r = run.current;
+		try {
+			const { uid } = await recorder.getCurrentInput();
+			if (r.stopping || stateRef.current.phase !== 'recording') return;
+			if (!r.input) r.input = uid;
+			else if (uid !== r.input) await toReview('The microphone changed.');
+		} catch {
+			// no input to compare: the next check tries again
+		}
+	}, [recorder, toReview]);
+
 	const sample = useCallback(() => {
 		const r = run.current;
 		if (r.stopping || stateRef.current.phase !== 'recording') return;
@@ -277,16 +291,8 @@ export function useVoiceRecorder(options: Options = {}) {
 			opts.current.onPing?.();
 		}
 		// a headset plugged in or out (iOS records on with the new input): stop into review
-		if (Platform.OS === 'ios' && ++r.ticks % 10 === 0)
-			recorder
-				.getCurrentInput()
-				.then((input) => {
-					if (!r.input) r.input = input.uid;
-					else if (input.uid !== r.input && stateRef.current.phase === 'recording')
-						toReview('The microphone changed.');
-				})
-				.catch(() => {});
-	}, [recorder, levels, scroll, maxMs, update, toReview]);
+		if (Platform.OS === 'ios' && ++r.ticks % 10 === 0) checkInput();
+	}, [recorder, levels, scroll, maxMs, update, toReview, checkInput]);
 
 	const startPolling = useCallback(() => {
 		stopPolling();
