@@ -46,7 +46,11 @@
 <div class="mt-5 flex flex-col gap-2.5">
 	<section class="flex flex-col gap-2.5 rounded-[10px] bg-black/70 p-2.5">
 		<h2 class="font-bold">iPhone and iPad</h2>
-		<p>Install Apple's TestFlight app, then join the beta. Updates come through TestFlight.</p>
+		<p>
+			Install Apple's <a href="https://apps.apple.com/app/testflight/id899247664" rel="external"
+				>TestFlight app</a
+			>, then join the beta. Updates come through TestFlight.
+		</p>
 		<Button variant="primary" class="self-start" href={testFlight} rel="external">
 			Get it on TestFlight
 		</Button>
