@@ -12,6 +12,7 @@
 	// and GitHub redirects /releases/latest/download/<file> to the newest one
 	const repo = 'https://github.com/afteralllabs/social.giorgiovola.casa';
 	const latest = (file: string) => `${repo}/releases/latest/download/${file}`;
+	const testFlight = 'https://testflight.apple.com/join/QMVc5HRz';
 
 	const guides = [
 		{
@@ -80,10 +81,12 @@
 <section class="mt-10 flex flex-col gap-2.5">
 	<h2 class="font-bold">Mobile app</h2>
 	<p class="text-muted">
-		There is also a native app for phones, outside the app stores. Get it from the latest release:
+		There is also a native app for phones, outside the app stores. Get it from TestFlight on iPhone,
+		or from the latest release:
 	</p>
 	<div class="flex flex-wrap gap-2.5">
 		<Button href={latest('SocialGiorgiovolaCasa.apk')} rel="external">Android (.apk)</Button>
+		<Button href={testFlight} rel="external">TestFlight (iPhone)</Button>
 		<Button href={ADD_ALTSTORE_SOURCE} rel="external">Add to AltStore (iPhone)</Button>
 		<Button href={latest('SocialGiorgiovolaCasa.ipa')} rel="external">iPhone (.ipa)</Button>
 	</div>
@@ -93,9 +96,13 @@
 			then updates itself.
 		</li>
 		<li>
-			iPhone: install <a href="https://altstore.io" rel="external">AltStore</a>, add the source and
-			install the app from it to get updates there. AltStore signs it with your Apple ID, and can
-			also open the .ipa by itself.
+			iPhone: install Apple's TestFlight app, then open the link above to join the beta. Updates
+			come through TestFlight.
+		</li>
+		<li>
+			iPhone without TestFlight: install <a href="https://altstore.io" rel="external">AltStore</a>,
+			add the source and install the app from it to get updates there. AltStore signs it with your
+			Apple ID, and can also open the .ipa by itself.
 		</li>
 		<li>
 			<a href={`${repo}/releases`} rel="external">All releases</a>
